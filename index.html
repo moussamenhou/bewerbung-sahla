@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewerbung Sahla — سيرة ذاتية ورسالة تحفيزية بالألمانية</title>
+<meta name="description" content="ابني سيرة ذاتية ألمانية (Lebenslauf) ورسالة تحفيزية (Anschreiben) من المتصفح، بلا تسجيل. مجاني للسيرة الذاتية.">
+<meta name="theme-color" content="#0f3d33">
+<meta property="og:title" content="Bewerbung Sahla — سيرة ذاتية ورسالة تحفيزية بالألمانية">
+<meta property="og:description" content="ابني Lebenslauf ألماني مجاناً، ورسالة Anschreiben جاهزة للوظيفة اللي كتقلب عليها.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_MA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#cv" aria-label="Bewerbung Sahla">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="32" height="32"><rect x="2" y="2" width="28" height="28" rx="8" fill="#0f3d33"/><path d="M9 22.5V10h5.6c2.6 0 4.2 1.3 4.2 3.3 0 1.5-.9 2.5-2.2 2.9 1.6.3 2.7 1.5 2.7 3.1 0 2.1-1.7 3.2-4.4 3.2H9Z" fill="#f7f2e7"/><path d="M22.5 10v12.5" stroke="#d9a24a" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text">
+      <strong>Bewerbung Sahla</strong>
+      <em>التقديم على ألمانيا بلا تعقيد</em>
+    </span>
+  </a>
+
+  <nav class="tabs" role="tablist" aria-label="الأقسام">
+    <button class="tab is-active" data-view="cv" role="tab" aria-selected="true">السيرة الذاتية <span class="tag-free">مجاني</span></button>
+    <button class="tab" data-view="letter" role="tab" aria-selected="false">الرسالة التحفيزية <span class="tag-paid" id="tabLock">مدفوع</span></button>
+    <button class="tab" data-view="guide" role="tab" aria-selected="false">دليل</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <button class="btn btn-ghost btn-sm" id="btnPrint" title="طباعة أو حفظ PDF">طباعة / PDF</button>
+    <button class="btn btn-primary btn-sm" id="btnUnlockTop">فتح النسخة الكاملة</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ CV VIEW ============ -->
+<section class="view is-active" id="view-cv">
+  <div class="cv-layout">
+
+    <aside class="panel" id="cvForm" aria-label="نموذج السيرة الذاتية">
+
+      <div class="panel-head">
+        <h1>سيرة ذاتية ألمانية جاهزة</h1>
+        <p>عمّر المعلومات بالعربية، والسيرة تتكتب بالألمانية وحدها. كلشي كيبقى فالمتصفح ديالك.</p>
+        <div class="progress"><div class="progress-bar" id="cvProgress"></div></div>
+        <p class="progress-label"><span id="cvProgressLabel">0%</span> مكمّل</p>
+      </div>
+
+      <details class="step" open>
+        <summary><span class="step-num">1</span> المعلومات الشخصية</summary>
+        <div class="step-body grid2">
+          <label>الاسم العائلي <input data-cv="person.last" placeholder="MENHOU" dir="ltr"></label>
+          <label>الاسم الشخصي <input data-cv="person.first" placeholder="Moussa" dir="ltr"></label>
+          <label class="span2">العنوان <input data-cv="person.street" placeholder="Rue 12, N° 8" dir="ltr"></label>
+          <label>الرمز البريدي <input data-cv="person.zip" placeholder="50000" dir="ltr"></label>
+          <label>المدينة <input data-cv="person.city" placeholder="Meknès" dir="ltr"></label>
+          <label>الهاتف <input data-cv="person.phone" placeholder="+212 6 00 00 00 00" dir="ltr"></label>
+          <label>الإيميل <input data-cv="person.email" placeholder="name@mail.com" dir="ltr" inputmode="email"></label>
+          <label>تاريخ الميلاد <input data-cv="person.birth" placeholder="13.09.2002" dir="ltr"></label>
+          <label>مكان الميلاد <input data-cv="person.birthplace" placeholder="Meknès, Marokko" dir="ltr"></label>
+          <label>الجنسية <input data-cv="person.nationality" placeholder="marokkanisch" dir="ltr"></label>
+          <label>الحالة العائلية <input data-cv="person.marital" placeholder="ledig" dir="ltr"></label>
+          <label class="span2">الصورة (اختياري) <input type="file" id="photoInput" accept="image/*">
+            <span class="hint">تُصغَّر الصورة وتبقى فالمتصفح فقط. فـألمانيا الصورة ماشي إجبارية.</span>
+          </label>
+        </div>
+      </details>
+
+      <details class="step" open>
+        <summary><span class="step-num">2</span> الوظيفة الهدف</summary>
+        <div class="step-body grid2">
+          <label>الوظيفة الهدف <input data-cv="target.title" placeholder="Lagerhelfer" dir="ltr"></label>
+          <label>المجال <select data-cv="target.family" id="familySelect"></select></label>
+          <label class="span2">ملخص مهني (Kurzprofil)
+            <textarea data-cv="profile" rows="3" dir="ltr" placeholder="Motivierter Lagerhelfer mit 2 Jahren Erfahrung..."></textarea>
+            <button class="btn btn-soft btn-sm" id="btnProfile">ولّد لي ملخص بالألمانية</button>
+          </label>
+        </div>
+      </details>
+
+      <details class="step">
+        <summary><span class="step-num">3</span> الخبرة العملية</summary>
+        <div class="step-body" id="expList"></div>
+        <button class="btn btn-soft btn-sm add-btn" data-add="experience">+ زيد خبرة</button>
+      </details>
+
+      <details class="step">
+        <summary><span class="step-num">4</span> التكوين الدراسي</summary>
+        <div class="step-body" id="eduList"></div>
+        <button class="btn btn-soft btn-sm add-btn" data-add="education">+ زيد تكوين</button>
+      </details>
+
+      <details class="step">
+        <summary><span class="step-num">5</span> اللغات</summary>
+        <div class="step-body" id="langList"></div>
+        <button class="btn btn-soft btn-sm add-btn" data-add="languages">+ زيد لغة</button>
+      </details>
+
+      <details class="step">
+        <summary><span class="step-num">6</span> المهارات</summary>
+        <div class="step-body">
+          <label>مهارات مفصولة بفاصلة <input data-cv="skillsText" placeholder="Staplerführerschein, SAP, Excel, Kassensystem" dir="ltr"></label>
+        </div>
+      </details>
+
+      <details class="step">
+        <summary><span class="step-num">7</span> الشهادات والاهتمامات</summary>
+        <div class="step-body" id="certList"></div>
+        <button class="btn btn-soft btn-sm add-btn" data-add="certificates">+ زيد شهادة</button>
+        <label class="mt">الاهتمامات <input data-cv="interests" placeholder="Fußball, Lesen, Wandern" dir="ltr"></label>
+      </details>
+
+      <details class="step">
+        <summary><span class="step-num">8</span> تحليل إعلان الوظيفة <span class="tag-free">مجاني</span></summary>
+        <div class="step-body">
+          <label>لصق نص إعلان الوظيفة (بالألمانية)
+            <textarea id="adText" rows="5" dir="ltr" placeholder="Wir suchen zum nächstmöglichen Zeitpunkt eine/n Lagerhelfer/in (m/w/d)..."></textarea>
+          </label>
+          <button class="btn btn-soft btn-sm" id="btnKeywords">استخرج الكلمات المفتاحية</button>
+          <div class="kw-out" id="kwOut" hidden></div>
+          <p class="hint">الكلمات اللي كيقلب عليها المشغّل. زيدها فمهاراتك وإلا فالسيرة، وستعمل بيها فالرسالة التحفيزية.</p>
+        </div>
+      </details>
+
+      <div class="panel-foot">
+        <button class="btn btn-ghost btn-sm" id="btnExport">تصدير JSON</button>
+        <label class="btn btn-ghost btn-sm file-btn">استيراد JSON<input type="file" id="importInput" accept="application/json"></label>
+        <button class="btn btn-ghost btn-sm danger" id="btnReset">حذف الكل</button>
+      </div>
+    </aside>
+
+    <div class="stage" aria-label="معاينة السيرة الذاتية">
+      <div class="stage-bar">
+        <span class="stage-label">معاينة A4 · بالألمانية</span>
+        <div class="stage-actions">
+          <button class="btn btn-ghost btn-sm" id="btnZoom">تكبير</button>
+        </div>
+      </div>
+      <div class="paper-wrap" id="cvPaperWrap">
+        <article class="paper" id="cvPaper" dir="ltr" lang="de"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LETTER VIEW ============ -->
+<section class="view" id="view-letter">
+  <div class="letter-locked" id="letterLocked">
+    <div class="lock-hero">
+      <span class="lock-badge">خدمة مدفوعة</span>
+      <h1>رسالة تحفيزية (Anschreiben) مكتوبة على قياس الوظيفة</h1>
+      <p>كتلصق إعلان الوظيفة، وكنكتب ليك رسالة ألمانية كاملة: مقدمة كتشد الانتباه، فقرة المؤهلات بالكلمات المفتاحية ديال الإعلان، فقرة الدافع، والخاتمة. مع تحليل: شنو عندك وشنو ناقصك.</p>
+      <div class="lock-grid">
+        <div class="lock-item"><b>3 قوالب</b><span>كلاسيكي، عصري، إيميل قصير</span></div>
+        <div class="lock-item"><b>8 مجالات</b><span>لوجستيك، مطاعم، تمريض، IT، بناء، تنظيف، بيع، تكوين</span></div>
+        <div class="lock-item"><b>تحليل التطابق</b><span>الكلمات اللي كيقلب عليها المشغّل</span></div>
+        <div class="lock-item"><b>بلا تسجيل</b><span>المعطيات كيبقاو فالمتصفح ديالك</span></div>
+      </div>
+      <p class="free-note">السيرة الذاتية مجانية بالكامل. هاد الخدمة وحدها هي اللي كتخلص، مرة وحدة.</p>
+      <div class="lock-cta">
+        <div class="price"><span class="price-num">99</span><span class="price-cur">درهم</span><span class="eur">≈ 9 €</span><em>خلاص مرة وحدة · بلا اشتراك</em></div>
+        <div class="unlock-box">
+          <label for="keyInput">عندك مفتاح؟ دخّلو هنا</label>
+          <div class="unlock-row">
+            <input id="keyInput" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" id="btnUnlock">فتح</button>
+          </div>
+          <p class="msg" id="unlockMsg" role="status"></p>
+        </div>
+      </div>
+      <div class="buy-row">
+        <a class="btn btn-gold" id="buyWhatsapp" href="#" target="_blank" rel="noopener">اطلب المفتاح على واتساب</a>
+        <a class="btn btn-ghost" id="buyMail" href="#">ولا بالإيميل</a>
+      </div>
+      <p class="fineprint">الدفع: تحويل بنكي، CashPlus / Wafacash، ولا PayPal. كتوصلك رسالة فيها المفتاح فـ24 ساعة. المفتاح كيتفتح فهاد المتصفح وكتقدر تعاودو فأي وقت.</p>
+    </div>
+
+    <div class="letter-preview-demo">
+      <div class="demo-head">هاد شنو كتاخد بالضبط <span class="dot"></span> نموذج</div>
+      <div class="paper paper-sm" dir="ltr" lang="de">
+        <div class="doc-letter">
+          <p class="l-sender">Moussa Menhou · Rue 12, N° 8 · 50000 Meknès · +212 6 39 76 69 74</p>
+          <p class="l-addr">Nordlogistik GmbH<br>z. Hd. Frau Weber<br>58135 Hagen</p>
+          <p class="l-date">Meknès, 27.12.2026</p>
+          <p class="l-subject">Bewerbung als Lagerhelfer (m/w/d) — Ihre Anzeige vom 20.12.2026</p>
+          <p>Sehr geehrte Frau Weber,</p>
+          <p>in Ihrer Anzeige suchen Sie Verstärkung für die Kommissionierung mit SAP und Flurförderschein — genau dort liegen meine zwei Jahre Erfahrung im Lager.</p>
+          <p>Bei der Maroc Distribution S.A. habe ich täglich 60–80 Aufträge kommissioniert, mit Scannersystem und Stapler, und die Wareneingangskontrolle nach Lieferplan geführt. Die Schichtarbeit war Teil des Alltags, die Null-Fehler-Quote lag bei 99,4 %.</p>
+          <p>Ich arbeite zuverlässig, auch unter Zeitdruck, und halte Ordnung und Sicherheit im Lager für keine Nebensache. Ihr Standort in Hagen ist für mich gut erreichbar.</p>
+          <p>Gerne überzeuge ich Sie in einem kurzen Gespräch. Ich stehe Ihnen ab dem 15.01.2027 zur Verfügung.</p>
+          <p>Mit freundlichen Grüßen<br><br>Moussa Menhou</p>
+          <p class="l-annex">Anlagen: Lebenslauf, Zeugnisse</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter-app" id="letterApp" hidden>
+    <div class="cv-layout">
+      <aside class="panel">
+        <div class="panel-head">
+          <h1>رسالة جديدة</h1>
+          <p>لصق الإعلان، عمّر الشركة، وأنشئ. تقدر تبدّل النص من بعد بحرية.</p>
+        </div>
+        <div class="step-body grid2">
+          <label class="span2">نص إعلان الوظيفة (ألماني) <textarea id="ltAd" rows="5" dir="ltr"></textarea></label>
+          <label>الشركة <input id="ltCompany" dir="ltr" placeholder="Nordlogistik GmbH"></label>
+          <label>المدينة <input id="ltCity" dir="ltr" placeholder="Hagen"></label>
+          <label>الوظيفة <input id="ltPosition" dir="ltr" placeholder="Lagerhelfer"></label>
+          <label>المسؤول <input id="ltContact" dir="ltr" placeholder="Frau Weber"></label>
+          <label>المجال <select id="ltFamily"></select></label>
+          <label>النوع <select id="ltStyle">
+            <option value="klassisch">كلاسيكي (Anschreiben)</option>
+            <option value="modern">عصري</option>
+            <option value="kurz">إيميل قصير</option>
+          </select></label>
+          <label>بداية العمل <input id="ltStart" dir="ltr" placeholder="15.01.2027"></label>
+          <div class="span2 row-actions">
+            <button class="btn btn-primary" id="btnGenerate">أنشئ الرسالة</button>
+            <button class="btn btn-ghost btn-sm" id="btnRegen">نسخة أخرى</button>
+          </div>
+        </div>
+        <div class="match-out" id="matchOut" hidden></div>
+        <div class="panel-foot">
+          <button class="btn btn-ghost btn-sm" id="btnSaveApp">حفظ فالمسودات</button>
+          <span class="hint" id="savedHint"></span>
+        </div>
+        <div class="drafts" id="drafts" hidden></div>
+        <details class="step" id="rulesBox">
+          <summary><span class="step-num">?</span> قواعد قبل ما تصيفط</summary>
+          <div class="step-body" id="rulesBody"></div>
+        </details>
+      </aside>
+      <div class="stage">
+        <div class="stage-bar">
+          <span class="stage-label">الرسالة · A4</span>
+          <div class="stage-actions">
+            <button class="btn btn-ghost btn-sm" id="btnEditLetter">تعديل النص</button>
+            <button class="btn btn-ghost btn-sm" id="btnPrintLetter">طباعة / PDF</button>
+          </div>
+        </div>
+        <div class="paper-wrap">
+          <article class="paper" id="letterPaper" dir="ltr" lang="de"></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE VIEW ============ -->
+<section class="view" id="view-guide">
+  <div class="guide">
+    <h1>دليل التقديم على ألمانيا</h1>
+    <p class="lead">قواعد قصيرة كتفرق بين ملف كيتقرا وملف كيتحيد. هاد الدليل مجاني، والرسالة التحفيزية كتتكتب بوحدها فالخدمة المدفوعة.</p>
+    <div class="guide-grid" id="guideGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div><strong>Bewerbung Sahla</strong> · أداة مجانية للتقديم على ألمانيا. المعطيات كتتخزن فالمتصفح ديالك، ما كنرسلوها لحتى حد.</div>
+  <div class="foot-links">
+    <a href="#cv">السيرة الذاتية</a><a href="#letter">الرسالة التحفيزية</a><a href="#guide">دليل</a>
+  </div>
+</footer>
+
+<button class="fab" id="btnFabPreview">معاينة الصفحة</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/js/ui.js"></script>
+</body>
+</html>

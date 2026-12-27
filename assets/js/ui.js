@@ -224,6 +224,9 @@ function generate() {
   if (!bank) return;
   const input = letterInput();
   if (!input.position) { toast('كتب الوظيفة الأول'); $('#ltPosition').focus(); return; }
+  if (!cv.person.first && !cv.person.last) {
+    toast('زيد اسمك فالسيرة الذاتية باش يبان فالرسالة');
+  }
   seed += 1;
   current = buildLetter(input, cv, bank, input.position + input.company + seed);
   const paper = $('#letterPaper');

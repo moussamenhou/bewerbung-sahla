@@ -328,7 +328,8 @@ export function buildLetter(input, cv, bank, seed) {
     ? `${subjectBase} – Kurzbewerbung`
     : input.ad ? `${subjectBase} – Ihre Anzeige` : subjectBase;
 
-  const senderLine = [p.first, p.last].filter(Boolean).join(' ') + ' · ' + [p.street, [p.zip, p.city].filter(Boolean).join(' '), p.phone, p.email].filter(Boolean).join(' · ');
+  const fullName = [p.first, p.last].filter(Boolean).join(' ') || 'Vorname Nachname';
+  const senderLine = [fullName].concat([p.street, [p.zip, p.city].filter(Boolean).join(' '), p.phone, p.email].filter(Boolean)).join(' · ');
 
   return {
     subject,
@@ -338,7 +339,7 @@ export function buildLetter(input, cv, bank, seed) {
     date: `${p.city ? p.city + ', ' : ''}${new Date().toLocaleDateString('de-DE')}`,
     paragraphs: paras.filter(Boolean),
     closing: 'Mit freundlichen Grüßen',
-    name: [p.first, p.last].filter(Boolean).join(' ') || '',
+    name: fullName,
     annex: 'Anlagen: Lebenslauf, Zeugnisse',
     match: { ok: match.ok.map(k => k.label), miss: match.miss.map(k => k.label) }
   };

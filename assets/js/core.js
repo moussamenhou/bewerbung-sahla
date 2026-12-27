@@ -75,7 +75,7 @@ export const GUIDE = [
   }
 ];
 
-const STOP = new Set(('aber alle allem allen aller alles als also am an ander andere anderem anderen anderer anderes auch auf aus bei beim bin bis bist da damit dann der den des dem die das dass derselbe dazu dein deine dem den denn denen der deren des dessen dich dir du dies diese diesem diesen dieser dieses doch dort durch ein eine einem einen einer eines einig einige einigem einigen einiger einiges einmal er es etwas euer eure euch euer für gegen gewesen hab habe haben hat hatte hatten hier hin hinter ich mich mir ihr ihre ihrem ihren ihrer ihres euch im in indem ins ist jede jedem jeden jeder jedes jene jenem jenen jener jenes jetzt kann kannst können könnte machen man manche manchem manchen mancher manches mein meine mit muss musst müssen nach nicht nichts noch nun nur ob oder ohne sehr sein seine seinem seinen seiner seines selbst sich sie ihnen sind so solche solchem solchen solcher solches soll sollte sondern sonst über um und uns unsere unserem unseren unseres unter viel vom von vor wann warum was weg weil weiter welche welchem welchen welcher welches wenn werde werden wie wieder will wir wird wirst wo wollen wollte würde würden zu zum zur zwar zwischen sowie sowohl bzw ca ggf inkl zzgl usw etc team teams stelle stellen bereich ihre ihrem ihren unsere unseren auch bereits gerne gutes gute guter gute sehr starke starken stark engagierte motivierte problem zeitpunkt aufgabe aufgaben rahmen bereich moeglichkeit voraussetzung voraussetzungen interesse freude stellung arbeitszeit standort bewerbung unterlagen lebenslauf verguetung urlaub wochenstunden kollegiales wertschaetzung vorausgesetzt wünschen wünscht suchen sucht bieten bietet bieten wir sie ihre ihre ihre ihre').split(/\s+/).filter(Boolean));
+const STOP = new Set(('aber alle allem allen aller alles als also am an ander andere anderem anderen anderer anderes auch auf aus bei beim bin bis bist da damit dann der den des dem die das dass derselbe dazu dein deine dem den denn denen der deren des dessen dich dir du dies diese diesem diesen dieser dieses doch dort durch ein eine einem einen einer eines einig einige einigem einigen einiger einiges einmal er es etwas euer eure euch euer für gegen gewesen hab habe haben hat hatte hatten hier hin hinter ich mich mir ihr ihre ihrem ihren ihrer ihres euch im in indem ins ist jede jedem jeden jeder jedes jene jenem jenen jener jenes jetzt kann kannst können könnte machen man manche manchem manchen mancher manches mein meine mit muss musst müssen nach nicht nichts noch nun nur ob oder ohne sehr sein seine seinem seinen seiner seines selbst sich sie ihnen sind so solche solchem solchen solcher solches soll sollte sondern sonst über um und uns unsere unserem unseren unseres unter viel vom von vor wann warum was weg weil weiter welche welchem welchen welcher welches wenn werde werden wie wieder will wir wird wirst wo wollen wollte würde würden zu zum zur zwar zwischen sowie sowohl bzw ca ggf inkl zzgl usw etc team teams stelle stellen bereich ihre ihrem ihren unsere unseren auch bereits gerne gutes gute guter gute sehr starke starken stark engagierte motivierte problem zeitpunkt aufgabe aufgaben rahmen bereich job jobs kunden kunde mitarbeiter mitarbeiterin tarifvertrag entgeltgruppe abteilung einsatz stellenangebot stellenanzeige unternehmen firma branche moeglichkeit voraussetzung voraussetzungen interesse freude stellung arbeitszeit standort bewerbung unterlagen lebenslauf verguetung urlaub wochenstunden kollegiales wertschaetzung vorausgesetzt wünschen wünscht suchen sucht bieten bietet bieten wir sie ihre ihre ihre ihre').split(/\s+/).filter(Boolean));
 
 export function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -176,6 +176,26 @@ export function cvText(cv) {
 }
 
 const GENERIC_KW = /erfahrung|kenntnisse|problem|zeitpunkt|aufgabe|rahmen|moeglichkeit|voraussetzung|interesse|freude|bewerbung|unterlagen|verguetung|arbeitszeit|standort|kollegial|wertschaetzung|arbeitsplatz|bezahlung|sicherer|fairer/;
+
+function termHit(hay, term) {
+  const n = norm(term).trim();
+  if (!n || n.length < 3) return false;
+  if (hay.includes(n)) return true;
+  if (n.length >= 10 && hay.includes(n.slice(0, 10))) return true;
+  return false;
+}
+
+export function demandedSkills(ad, skills) {
+  const hay = norm(ad);
+  return (skills || []).filter(term => termHit(hay, term));
+}
+
+export function matchSkills(demanded, cv) {
+  const hay = cvText(cv);
+  const ok = [], miss = [];
+  for (const term of demanded) (termHit(hay, term) ? ok : miss).push(term);
+  return { ok, miss };
+}
 
 export function matchKeywords(adKeywords, cv) {
   const hay = cvText(cv);
@@ -283,10 +303,11 @@ export function buildLetter(input, cv, bank, seed) {
   const p = cv.person || {};
   const years = totalYears(cv);
   const skills = String(cv.skillsText || '').split(',').map(s => s.trim()).filter(Boolean);
-  const adKws = extractKeywords(input.ad || '', 12);
-  const match = matchKeywords(adKws, cv);
-  const kws = match.ok.length ? match.ok : adKws;
-  const keywordPhrase = kws.slice(0, 3).map(k => k.label).join(', ');
+  const famSkills = (fam.skills && fam.skills.length) ? fam.skills : ((bank.generic && bank.generic.skills) || []);
+  const demanded = demandedSkills(input.ad || '', famSkills);
+  const match = matchSkills(demanded, cv);
+  const kws = match.ok;
+  const keywordPhrase = kws.slice(0, 3).join(', ');
 
   const vars = {
     position: input.position || (cv.target && cv.target.title) || 'Mitarbeiter',
@@ -314,7 +335,7 @@ export function buildLetter(input, cv, bank, seed) {
 
   const redundant = /letzten (Position|Stelle)|bisherigen Arbeit/i.test(qual);
   const kwLine = match.ok.length >= 2
-    ? `In Ihrer Anzeige nennen Sie ${match.ok.slice(0, 3).map(k => k.label).join(', ')} — genau diese Punkte bringe ich mit.`
+    ? `In Ihrer Anzeige nennen Sie ${match.ok.slice(0, 3).join(', ')} — genau diese Punkte bringe ich mit.`
     : '';
   const paras = [];
   paras.push(intro);
@@ -341,7 +362,7 @@ export function buildLetter(input, cv, bank, seed) {
     closing: 'Mit freundlichen Grüßen',
     name: fullName,
     annex: 'Anlagen: Lebenslauf, Zeugnisse',
-    match: { ok: match.ok.map(k => k.label), miss: match.miss.map(k => k.label) }
+    match: { ok: match.ok, miss: match.miss }
   };
 }
 

@@ -153,8 +153,20 @@ function progress() {
   $('#cvProgressLabel').textContent = pct + '%';
 }
 
+function renderPhoto() {
+  const frame = $('#pfFrame');
+  const clear = $('#btnPhotoClear');
+  const photo = cv.person && cv.person.photo;
+  if (frame) {
+    frame.classList.toggle('has-photo', !!photo);
+    frame.style.backgroundImage = photo ? `url("${photo}")` : '';
+  }
+  if (clear) clear.hidden = !photo;
+}
+
 function renderAll() {
   $('#cvPaper').innerHTML = renderCV(cv);
+  renderPhoto();
   const hint = $('#emptyHint');
   if (hint) {
     const empty = !(cv.person.first || cv.person.last) && !(cv.experience || []).some(e => e.role);
@@ -166,18 +178,29 @@ function renderAll() {
 /* ---------------- photo ---------------- */
 async function handlePhoto(file) {
   if (!file) return;
-  const img = new Image();
+  if (!/^image\//.test(file.type || '')) { toast('اختار صورة (JPEG ولا PNG)'); return; }
   const url = URL.createObjectURL(file);
-  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-  const maxW = 420;
-  const scale = Math.min(1, maxW / img.width);
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.width * scale);
-  c.height = Math.round(img.height * scale);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  cv.person.photo = c.toDataURL('image/jpeg', 0.82);
-  URL.revokeObjectURL(url);
-  save(); renderAll(); toast('الصورة تزادت');
+  try {
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    const maxW = 420;
+    const scale = Math.min(1, maxW / (img.width || maxW));
+    const c = document.createElement('canvas');
+    c.width = Math.round((img.width || maxW) * scale);
+    c.height = Math.round((img.height || maxW) * scale);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    cv.person.photo = c.toDataURL('image/jpeg', 0.82);
+    save(); renderAll(); toast('الصورة تزادت');
+  } catch (e) {
+    toast('ما قدرتش نقرا الصورة. جرّب صورة JPEG');
+  } finally {
+    URL.revokeObjectURL(url);
+    const inp = $('#photoInput');
+    if (inp) inp.value = '';
+  }
 }
 
 /* ---------------- keywords ---------------- */
@@ -401,6 +424,9 @@ function boot() {
   }));
 
   $('#photoInput').addEventListener('change', e => handlePhoto(e.target.files[0]));
+  $('#btnPhotoClear').addEventListener('click', () => {
+    delete cv.person.photo; save(); renderAll(); toast('تحيدت الصورة');
+  });
   $('#btnProfile').addEventListener('click', () => {
     cv.profile = suggestProfile(cv);
     $('[data-cv="profile"]').value = cv.profile;

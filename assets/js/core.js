@@ -267,7 +267,7 @@ export function renderCV(cv) {
         <p class="cv-contact">${contact.join(' · ')}</p>
         ${meta.length ? `<p class="cv-meta">${meta.join(' · ')}</p>` : ''}
       </div>
-      ${p.photo ? `<img class="cv-photo" src="${esc(p.photo)}" alt="">` : ''}
+      ${p.photo ? `<span class="cv-photo-ring"><img class="cv-photo" src="${esc(p.photo)}" alt=""></span>` : ''}
     </header>
     ${cv.profile ? sec('Kurzprofil', `<p class="cv-profile">${esc(cv.profile)}</p>`) : ''}
     ${sec('Berufserfahrung', exp)}

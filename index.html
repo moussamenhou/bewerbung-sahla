@@ -171,12 +171,16 @@
             <label class="field"><span class="f-label">الحالة العائلية</span><input data-cv="person.marital" placeholder="ledig" dir="ltr"></label>
             <div class="field span2">
               <span class="f-label">الصورة <em>اختياري</em></span>
-              <label class="file-drop" for="photoInput">
-                <input type="file" id="photoInput" accept="image/*">
-                <span class="fd-ic" aria-hidden="true">+</span>
-                <span class="fd-txt">اختار صورة</span>
-              </label>
-              <span class="hint">كتصغر وكتبقى فالمتصفح. قانونياً ماشي إجبارية.</span>
+              <div class="photo-field">
+                <span class="pf-frame" id="pfFrame" aria-hidden="true"></span>
+                <div class="pf-body">
+                  <div class="pf-actions">
+                    <label class="btn btn-xs btn-line pf-pick" for="photoInput">اختار صورة<input type="file" id="photoInput" accept="image/*"></label>
+                    <button class="btn btn-xs btn-quiet" id="btnPhotoClear" type="button" hidden>حيد الصورة</button>
+                  </div>
+                  <span class="hint">كتصغر وكتبقى فالمتصفح. قانونياً ماشي إجبارية.</span>
+                </div>
+              </div>
             </div>
           </div>
         </details>

@@ -506,12 +506,16 @@ body.zoomed .paper-fit{justify-content:flex-start}
   box-shadow:0 18px 40px -30px rgba(11,15,13,.7);
 }
 .proof-sheet .paper{box-shadow:none}
-.cv-head{display:flex;gap:14mm;align-items:flex-start;border-bottom:1.6pt solid #0f3d33;padding-bottom:6mm;margin-bottom:6mm}
+.cv-head{display:flex;gap:9mm;align-items:flex-start;border-bottom:1.6pt solid #0f3d33;padding-bottom:6mm;margin-bottom:6mm}
 .cv-head .who{flex:1;min-width:0}
 .cv-name{font-size:22pt;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0 0 2mm;color:#111}
 .cv-target{font-size:10.5pt;color:#0f3d33;font-weight:600;margin:0 0 3mm}
 .cv-contact{font-size:9pt;color:#3a3a3a;line-height:1.7;margin:0}
-.cv-photo{width:30mm;height:38mm;object-fit:cover;border-radius:2mm;border:1pt solid #ddd}
+.cv-photo-ring{
+  display:block;flex:none;width:28mm;height:28mm;border-radius:50%;
+  padding:1.3mm;background:#fff;border:.6pt solid #cfc6b4;margin-top:.8mm;
+}
+.cv-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:50%}
 .cv-meta{font-size:8.6pt;color:#555;margin-top:2mm}
 .cv-sec{margin-bottom:5mm}
 .cv-sec h3{
@@ -672,7 +676,7 @@ body.zoomed .paper-fit{justify-content:flex-start}
   .stage .cv-name{font-size:17pt}
   .stage .cv-head{gap:8mm;padding-bottom:4mm;margin-bottom:4mm}
   .stage .cv-row{grid-template-columns:22mm 1fr;gap:3mm}
-  .stage .cv-photo{width:24mm;height:31mm}
+  .stage .cv-photo-ring{width:23mm;height:23mm;padding:1.1mm}
   .stage .paper-wrap{overflow:auto}
 }
 @media (max-width:400px){
@@ -706,6 +710,23 @@ html{scroll-behavior:smooth}
 }
 .fd-txt{font-size:.8125rem;color:var(--ink)}
 .file-drop.has-file .fd-txt{color:var(--ok)}
+
+/* photo field */
+.photo-field{display:flex;align-items:center;gap:1rem}
+.pf-frame{
+  width:64px;height:64px;flex:none;border-radius:50%;position:relative;
+  border:1px dashed rgba(11,15,13,.22);background:#FDFBF6 center/cover no-repeat;
+}
+.pf-frame::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239C9488' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.6' r='3.3'/%3E%3Cpath d='M5.2 19.6c.5-3.4 3.3-5.5 6.8-5.5s6.3 2.1 6.8 5.5'/%3E%3C/svg%3E") no-repeat center/26px 26px;
+}
+.pf-frame.has-photo{border-style:solid;border-color:var(--line-2)}
+.pf-frame.has-photo::after{display:none}
+.pf-body{min-width:0;display:grid;gap:.4rem;justify-items:start}
+.pf-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.pf-pick{position:relative;cursor:pointer;overflow:hidden}
+.pf-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
 
 @media (max-width:899px){
   .toast{bottom:calc(4.6rem + env(safe-area-inset-bottom))}

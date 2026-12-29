@@ -49,6 +49,13 @@ function getPath(obj, path) {
 }
 
 let toastTimer;
+
+function printOnly(which) {
+  document.body.classList.add('print-' + which);
+  const done = () => document.body.classList.remove('print-' + which);
+  window.addEventListener('afterprint', done, { once: true });
+  setTimeout(() => { window.print(); setTimeout(done, 800); }, 140);
+}
 function toast(msg) {
   const t = $('#toast');
   t.textContent = msg;
@@ -58,15 +65,18 @@ function toast(msg) {
 }
 
 /* ---------------- views ---------------- */
-function setView(name) {
-  $$('.view').forEach(v => v.classList.toggle('is-active', v.id === 'view-' + name));
+let navReady = false;
+function setView(name, opts) {
+  const sec = document.getElementById('view-' + name);
   $$('.tab').forEach(t => {
     const on = t.dataset.view === name;
     t.classList.toggle('is-active', on);
     t.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
-  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  if (navReady && (!opts || opts.scroll !== false) && sec) {
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 /* ---------------- CV form ---------------- */
@@ -145,6 +155,11 @@ function progress() {
 
 function renderAll() {
   $('#cvPaper').innerHTML = renderCV(cv);
+  const hint = $('#emptyHint');
+  if (hint) {
+    const empty = !(cv.person.first || cv.person.last) && !(cv.experience || []).some(e => e.role);
+    hint.hidden = !empty;
+  }
   progress();
 }
 
@@ -171,8 +186,8 @@ function renderKeywords(list) {
   out.hidden = false;
   if (!list.length) { out.innerHTML = '<p class="hint">ما لقيتش كلمات. لصق نص الإعلان كامل بالألمانية.</p>'; return; }
   out.innerHTML = `<div class="kw-list">${list.map(k => `<span class="kw">${esc(k.label)} <b>${k.count}</b></span>`).join('')}</div>
-    <button class="btn btn-ghost btn-sm" id="btnCopyKw">نسخ القائمة</button>
-    <div class="kw-cta"><span>هاد الكلمات كيدخلو فالسيرة وفالرسالة التحفيزية.</span><button class="btn btn-gold btn-sm" id="btnKwToLetter">الرسالة التحفيزية</button></div>`;
+    <button class="btn btn-line btn-xs" id="btnCopyKw" type="button">نسخ القائمة</button>
+    <div class="kw-cta"><span>هاد الكلمات كيدخلو فالسيرة وفالرسالة التحفيزية.</span><button class="btn btn-solid btn-xs" id="btnKwToLetter" type="button">الرسالة التحفيزية</button></div>`;
   const go = $('#btnKwToLetter');
   if (go) go.addEventListener('click', () => { setView('letter'); });
   $('#btnCopyKw').addEventListener('click', async () => {
@@ -234,6 +249,8 @@ function generate() {
   $$('#letterPaper .doc-letter p').forEach(p => { p.setAttribute('contenteditable', 'true'); p.spellcheck = false; });
   renderMatch(current.match);
   syncEditable();
+  const lh = $('#emptyLetterHint');
+  if (lh) lh.hidden = true;
 }
 
 const txt = el => ((el.innerText != null ? el.innerText : el.textContent) || '').replace(/\n+$/, '');
@@ -317,8 +334,9 @@ async function showLetterApp() {
   $('#letterLocked').hidden = true;
   $('#letterApp').hidden = false;
   $('#tabLock').textContent = 'مفتوح';
-  $('#tabLock').className = 'tag-free';
-  $('#btnUnlockTop').style.display = 'none';
+  $('#tabLock').className = 'chip-price tag-free';
+  const unlockTopBtn = $('#btnUnlockTop');
+  if (unlockTopBtn) unlockTopBtn.style.display = 'none';
   fillFamilySelect($('#ltFamily'), cv.target.family);
   if (!$('#ltPosition').value && cv.target.title) $('#ltPosition').value = cv.target.title;
   if (!$('#ltAd').value) { try { $('#ltAd').value = localStorage.getItem('bs.lastAd') || ''; } catch (e) {} }
@@ -416,7 +434,7 @@ function boot() {
     cv = blank();
     location.reload();
   });
-  $('#btnPrint').addEventListener('click', () => { setView('cv'); setTimeout(() => window.print(), 120); });
+  $('#btnPrint').addEventListener('click', () => { setView('cv'); printOnly('cv'); });
   $('#btnZoom').addEventListener('click', () => document.body.classList.toggle('zoomed'));
   $('#btnFabPreview').addEventListener('click', () => {
     const view = document.querySelector('.view.is-active');
@@ -428,7 +446,8 @@ function boot() {
   const waText = encodeURIComponent('سلام، بغيت مفتاح Bewerbung Sahla (الرسالة التحفيزية).');
   $('#buyWhatsapp').href = `https://wa.me/${WA}?text=${waText}`;
   $('#buyMail').href = `mailto:${MAIL}?subject=${encodeURIComponent('Bewerbung Sahla – مفتاح')}&body=${waText}`;
-  $('#btnUnlockTop').addEventListener('click', () => {
+  const unlockTop = $('#btnUnlockTop');
+  if (unlockTop) unlockTop.addEventListener('click', () => {
     setView('letter');
     $('#keyInput').focus();
     $('#keyInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -442,7 +461,7 @@ function boot() {
   $('#btnGenerate').addEventListener('click', generate);
   $('#btnRegen').addEventListener('click', generate);
   $('#btnSaveApp').addEventListener('click', saveApplication);
-  $('#btnPrintLetter').addEventListener('click', () => { syncEditable(); setTimeout(() => window.print(), 120); });
+  $('#btnPrintLetter').addEventListener('click', () => { syncEditable(); printOnly('letter'); });
   $('#btnEditLetter').addEventListener('click', () => {
     $$('#letterPaper .doc-letter p').forEach(p => { p.setAttribute('contenteditable', 'true'); });
     syncEditable();
@@ -463,7 +482,8 @@ function boot() {
   }
 
   const h = (location.hash || '#cv').slice(1);
-  setView(['cv', 'letter', 'guide'].includes(h) ? h : 'cv');
+  setView(['cv', 'letter', 'guide'].includes(h) ? h : 'cv', { scroll: false });
+  navReady = true;
   window.addEventListener('hashchange', () => {
     const hh = (location.hash || '#cv').slice(1);
     if (['cv', 'letter', 'guide'].includes(hh)) setView(hh);

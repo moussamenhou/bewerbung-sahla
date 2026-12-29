@@ -217,7 +217,8 @@ export function suggestProfile(cv) {
   const langs = (cv.languages || []).filter(l => l.name).map(l => `${l.name} (${l.level || 'B1'})`).slice(0, 3);
   const last = (cv.experience || [])[0];
   const bits = [];
-  if (yrs >= 1) bits.push(`Erfahrener ${title || 'Mitarbeiter'} mit ${String(yrs).replace('.', ',')} Jahren Praxis${last && last.company ? ` bei ${last.company}` : ''}.`);
+  const lastCo = last && last.company ? String(last.company).trim().replace(/[.\s]+$/, '') : '';
+  if (yrs >= 1) bits.push(`Erfahrener ${title || 'Mitarbeiter'} mit ${String(yrs).replace('.', ',')} Jahren Praxis${lastCo ? ` bei ${lastCo}` : ''}.`);
   else bits.push(`Motivierter ${title || 'Mitarbeiter'}${fam ? ` für den Bereich ${fam.label}` : ''} mit erster Berufserfahrung.`);
   if (skills.length) bits.push(`Sicher im Umgang mit ${skills.join(', ')}.`);
   if (langs.length) bits.push(`Sprachkenntnisse: ${langs.join(', ')}.`);
@@ -317,7 +318,7 @@ export function buildLetter(input, cv, bank, seed) {
     years: years ? String(years).replace('.', ',') : 'mehreren',
     skills: skills.slice(0, 3).join(', '),
     keywords: keywordPhrase,
-    lastCompany: (cv.experience && cv.experience[0] && cv.experience[0].company) || '',
+    lastCompany: String((cv.experience && cv.experience[0] && cv.experience[0].company) || '').trim() || 'meiner letzten Position',
     start: input.start || ''
   };
 
@@ -333,7 +334,9 @@ export function buildLetter(input, cv, bank, seed) {
     ? `Zuletzt war ich als ${ownExp.role}${ownExp.company ? ` bei ${ownExp.company}` : ''} tätig${ownExp.bullets ? ': ' + String(ownExp.bullets).split('\n')[0].trim().replace(/\.$/, '') + '.' : '.'}`
     : '';
 
-  const redundant = /letzten (Position|Stelle)|bisherigen Arbeit/i.test(qual);
+  const redundant = /letzten (Position|Stelle)|bisherigen Arbeit/i.test(qual)
+    || (!!vars.lastCompany && vars.lastCompany !== 'meiner letzten Position'
+        && qual.toLowerCase().includes(vars.lastCompany.toLowerCase()));
   const kwLine = match.ok.length >= 2
     ? `In Ihrer Anzeige nennen Sie ${match.ok.slice(0, 3).join(', ')} — genau diese Punkte bringe ich mit.`
     : '';
